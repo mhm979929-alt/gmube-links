@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gmube">
   <meta property="og:title" content="منصة Gmube التعليمية">
-  <meta property="og:description" content="افتح الدرس أو قائمة التشغيل داخل التطبيق مباشرةً.">
+  <meta property="og:description" content="افتح الدرس أو قائمة التشغيل أو الاختبار داخل التطبيق مباشرةً.">
   <meta property="og:url" content="https://mhm979929-alt.github.io/gmube-links/">
   <meta property="og:image" content="https://mhm979929-alt.github.io/gmube-links/og-default.png">
   <meta property="og:image:secure_url" content="https://mhm979929-alt.github.io/gmube-links/og-default.png">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="ar_SY">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="منصة Gmube التعليمية">
-  <meta name="twitter:description" content="افتح الدرس أو قائمة التشغيل داخل التطبيق مباشرةً.">
+  <meta name="twitter:description" content="افتح الدرس أو قائمة التشغيل أو الاختبار داخل التطبيق مباشرةً.">
   <meta name="twitter:image" content="https://mhm979929-alt.github.io/gmube-links/og-default.png">
   <title>فتح في تطبيق Gmube</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2310B981'/><path d='M19 9.5 12 6 5 9.5l7 3.5 7-3.5z' fill='%2304150F'/><path d='M8 11.5v3.2c0 1.1 1.8 2 4 2s4-.9 4-2v-3.2' stroke='%2304150F' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>">
@@ -141,7 +141,7 @@
   <div class="card">
     <div id="loading">
       <div class="spin"></div>
-      <h1>جارٍ فتح الدرس…</h1>
+      <h1>جارٍ الفتح…</h1>
       <p>سيُفتح التطبيق تلقائياً خلال لحظة.</p>
     </div>
 
@@ -154,7 +154,7 @@
         </svg>
       </div>
       <h1 id="title">افتح في تطبيق Gmube</h1>
-      <p id="subtitle">الدرس يُفتح داخل التطبيق مباشرةً.</p>
+      <p id="subtitle">المحتوى يُفتح داخل التطبيق مباشرةً.</p>
       <button class="btn" id="openBtn" type="button">فتح التطبيق</button>
       <button class="btn ghost" id="retryBtn" type="button">لم يُفتح؟ جرّب مرة أخرى</button>
       <a class="btn ghost" id="installBtn" href="https://github.com/mhm979929-alt/gmube-releases/releases/latest">تثبيت التطبيق</a>
@@ -165,7 +165,7 @@
 
     <div id="invalid" class="hidden">
       <h1>رابط غير صالح</h1>
-      <p>هذا الرابط لا يشير إلى درس أو قائمة تشغيل معروفة.</p>
+      <p>هذا الرابط لا يشير إلى درس أو قائمة تشغيل أو اختبار معروف.</p>
       <a class="btn ghost" href="https://github.com/mhm979929-alt/gmube-releases/releases/latest">تثبيت التطبيق</a>
     </div>
   </div>
@@ -187,11 +187,11 @@
         path = fromUrl.replace(/^\/+|\/+$/g, '');
       }
 
-      // نسمح فقط بمسارين نعرفهما وبمعرّف من حروف وأرقام.
+      // نسمح فقط بالمسارات التي نعرفها وبمعرّف من حروف وأرقام.
       // الفلترة هنا ليست تجميلاً: بدونها يمرّر الرابط أي شيء إلى مخطط
       // التطبيق، فيمكن استخدام الصفحة لفتح مسارات لم تُقصد.
       // المسار الفارغ مسموح: هو رابط التطبيق العام (الصفحة الرئيسية).
-      var valid = path === '' || /^(watch|playlist|himma\/post)\/[A-Za-z0-9_-]{1,64}$/.test(path);
+      var valid = path === '' || /^(watch|playlist|test|himma\/post)\/[A-Za-z0-9_-]{1,64}$/.test(path);
 
       var elLoading = document.getElementById('loading');
       var elOpen = document.getElementById('open');
@@ -206,9 +206,12 @@
       }
 
       var isPlaylist = path.indexOf('playlist/') === 0;
+      var isTest = path.indexOf('test/') === 0;
       var isPost = path.indexOf('himma/post/') === 0;
       elTitle.textContent = isPlaylist
         ? 'افتح قائمة التشغيل'
+        : isTest
+        ? 'افتح الاختبار'
         : isPost
         ? 'افتح المنشور'
         : path
@@ -216,6 +219,8 @@
         : 'تطبيق Gmube';
       elSubtitle.textContent = isPlaylist
         ? 'قائمة التشغيل تُفتح داخل التطبيق مباشرةً.'
+        : isTest
+        ? 'الاختبار يُفتح داخل التطبيق مباشرةً.'
         : isPost
         ? 'المنشور يُفتح داخل همّة مباشرةً.'
         : path
